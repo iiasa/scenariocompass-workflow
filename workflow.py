@@ -20,9 +20,7 @@ def main(df: pyam.IamDataFrame) -> pyam.IamDataFrame:
     """Project/instance-specific workflow for scenario processing"""
 
     # Run the validation and region-processing
-    definition = DataStructureDefinition(
-        here / "definitions", dimensions=["region", "variable"]
-    )
+    definition = DataStructureDefinition(here / "definitions")
     df = process(
         df,
         definition,
@@ -43,9 +41,7 @@ def main(df: pyam.IamDataFrame) -> pyam.IamDataFrame:
             ).apply(df.filter(region="World"))
         )
         # manual fix for https://github.com/iiasa/climate-processor/issues/105
-        df.rename(unit={"GtC / yr": "Gt C/yr"}, inplace=True)
-        df.rename(unit={"GtC/yr": "Gt C/yr"}, inplace=True)
-        df.rename(unit={"MtCH4/yr": "Mt CH4/yr"}, inplace=True)
+        df.rename(unit={"GtC / yr": "GtC/yr"}, inplace=True)
 
         # change suffix for backward compatibility with SCI v1.1 release format
         df.rename(
