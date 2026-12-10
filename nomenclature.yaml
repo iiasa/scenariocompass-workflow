@@ -1,7 +1,6 @@
 dimensions:
   - variable
   - region
-  - unit
 repositories:
   common-definitions:
     url: https://github.com/IAMconsortium/common-definitions.git/
