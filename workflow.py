@@ -31,17 +31,13 @@ def main(df: pyam.IamDataFrame) -> pyam.IamDataFrame:
     )
 
     if FOUND_MAGICC:
-        df = df.filter(region="World", keep=False).append(
-            MAGICCProcessor(
-                workflow=Workflow.SCI_V1_1,
-                run_type=MAGICCRunType.COMPLETE,
-                magicc_worker_number=4,
-                include_input_data=True,
-                magicc_variables=SCI_OUTPUT_VARIABLES_DIAGNOSTIC,
-            ).apply(df.filter(region="World"))
-        )
-        # manual fix for https://github.com/iiasa/climate-processor/issues/105
-        df.rename(unit={"GtC / yr": "GtC/yr"}, inplace=True)
+        df = MAGICCProcessor(
+            workflow=Workflow.SCI_V1_1,
+            run_type=MAGICCRunType.COMPLETE,
+            magicc_worker_number=4,
+            include_input_data=True,
+            magicc_variables=SCI_OUTPUT_VARIABLES_DIAGNOSTIC,
+        ).apply(df)
 
         # change suffix for backward compatibility with SCI v1.1 release format
         df.rename(
