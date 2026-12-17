@@ -61,7 +61,7 @@ def main(df: pyam.IamDataFrame) -> pyam.IamDataFrame:
                 inplace=True,
             )
             df = ClimateCategorization().apply(df)
-        except Exception as e:  # type: ignore
+        except ValueError as e:
             logger.error("Error when running MAGICC climate assessment")
             logger.warning(e)
 
