@@ -1,11 +1,9 @@
-from pathlib import Path
 import logging
-
+from pathlib import Path
 
 import pyam
 from nomenclature import DataStructureDefinition, RegionProcessor, process
 from scenariocompass import ClimateCategorization, ScenarioCompassProcessor
-
 
 try:
     from climate_processor import MAGICCProcessor, MAGICCRunType, Workflow
@@ -63,7 +61,7 @@ def main(df: pyam.IamDataFrame) -> pyam.IamDataFrame:
                 inplace=True,
             )
             df = ClimateCategorization().apply(df)
-        except Exception as e:
+        except Exception as e:  # type: ignore
             logger.error("Error when running MAGICC climate assessment")
             logger.warning(e)
 
